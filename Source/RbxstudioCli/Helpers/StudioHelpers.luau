@@ -10,18 +10,20 @@ start simultaneously.
 --]]
 
 const Chalk = require("@packages/Chalk")
+const WindowsStudio = require("./WindowsStudio")
 const fs = require("@lune/fs")
 const process = require("@lune/process")
 const t = require("@packages/t")
 
 const STUDIO_PATHS = {
     macos = "/Applications/RobloxStudio.app",
-    windows = `{process.env.LOCALAPPDATA or ""}/Roblox/Versions`,
     linux = "/usr/bin/roblox-studio",
 }
 
 const LAUNCH_COOLDOWN = 5
-const LOCKFILE_DIR = `{process.env.HOME}/.rbxstudio-cli`
+const HOME_VARIABLE = if process.os == "windows" then "USERPROFILE" else "HOME"
+const HOME = assert(process.env[HOME_VARIABLE], `"{HOME_VARIABLE}" must identify your home directory.`)
+const LOCKFILE_DIR = `{HOME}/.rbxstudio-cli`
 const LOCKFILE_PATH = `{LOCKFILE_DIR}/last-launch`
 
 const StudioHelpers = {}
@@ -38,19 +40,18 @@ function StudioHelpers.getStudioPath(): string
         end
         return binaryPath
     elseif process.os == "windows" then
-        -- Windows installs Studio in a versioned folder under
-        -- %LOCALAPPDATA%/Roblox/Versions/<version>/RobloxStudioBeta.exe
-        const versionsDir = STUDIO_PATHS.windows
-        if fs.isDir(versionsDir) then
-            for _, entry in fs.readDir(versionsDir) do
-                const candidate = `{versionsDir}/{entry}/RobloxStudioBeta.exe`
-                if fs.isFile(candidate) then
-                    return candidate
-                end
-            end
+        const studioPath = WindowsStudio.findPath(process.env, {
+            IsDir = fs.isDir,
+            IsFile = fs.isFile,
+            ModifiedAt = function(path)
+                return fs.metadata(path).modifiedAt.unixTimestampMillis
+            end,
+            ReadDir = fs.readDir,
+        })
+        if studioPath then
+            return studioPath
         end
-        print(Chalk.red("Roblox Studio not found."))
-        print(Chalk.dim(versionsDir))
+        print(Chalk.red("Roblox Studio was not found in the per-user or Program Files installations."))
         process.exit(1)
         return "" -- unreachable, satisfies type checker
     else
@@ -121,7 +122,9 @@ function StudioHelpers.launch(args: { string }?, skipAuth: boolean?)
 
     const studioArgs = args or {}
 
-    waitForCooldown()
+    if process.os ~= "windows" then
+        waitForCooldown()
+    end
 
     if process.os == "macos" then
         -- Launch the binary directly via sh so each invocation gets its
@@ -137,13 +140,21 @@ function StudioHelpers.launch(args: { string }?, skipAuth: boolean?)
             `{table.concat(quoted, " ")} &>/dev/null &`,
         }, { stdio = "none" })
     elseif process.os == "windows" then
-        -- Use "start" via cmd to launch detached on Windows
         const studioPath = StudioHelpers.getStudioPath()
-        const cmdArgs = { "/c", "start", '""', studioPath }
-        for _, arg in studioArgs do
-            table.insert(cmdArgs, arg)
+        fs.writeDir(LOCKFILE_DIR)
+        const command = WindowsStudio.launchCommand(studioPath, studioArgs, LOCKFILE_PATH, LAUNCH_COOLDOWN)
+        const result = process.exec("powershell", { "-NoProfile", "-NonInteractive", "-Command", command })
+        if not result.ok then
+            error(`Could not launch Roblox Studio.\n{result.stderr}`, 0)
         end
-        process.exec("cmd", cmdArgs, { stdio = "none" })
+        const remaining = string.match(result.stdout, "WAIT (%d+)")
+        if remaining then
+            print(
+                Chalk.dim(
+                    `Waited {remaining} {if remaining == "1" then "second" else "seconds"} for the previous Studio launch.`
+                )
+            )
+        end
     else
         -- On Linux, background the process via sh
         const studioPath = StudioHelpers.getStudioPath()
