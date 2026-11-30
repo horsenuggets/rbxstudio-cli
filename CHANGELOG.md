@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.5
+- Fixed Windows Studio launching without requiring a Unix shell on PATH.
+- Found per-user and Program Files installations and selected the newest executable.
+- Preserved launch cooldowns with native Windows coordination and reported launch failures.
+- Updated the bundled Lune runtime to include the coroutine result correction.
+
 ## 1.0.4
 - Printed place-opening and launch-success messages through the shared terminal palette.
 - Normalized displayed place names across Windows and Unix path separators.
