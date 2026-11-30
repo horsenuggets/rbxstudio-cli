@@ -30,7 +30,7 @@ return function()
                 end,
                 ReadDir = function()
                     return { "unrelated", "version-new" }
-                end,
+                end
             }
             expect(WindowsStudio.findPath({ [key] = "C:\\Install Root" }, files)).to.equal(executable)
             expect(WindowsStudio.findPath({ [key] = "C:\\Install Root" }, files)).to.equal(executable)
@@ -51,7 +51,7 @@ return function()
             end,
             ReadDir = function()
                 return { "version-z", "version-a" }
-            end,
+            end
         }
         expect(WindowsStudio.findPath({ ProgramFiles = "C:/Studio" }, files)).to.equal(
             `{directory}/version-a/RobloxStudioBeta.exe`
@@ -71,7 +71,7 @@ return function()
             end,
             ReadDir = function()
                 return { "RobloxPlayerBeta.exe" }
-            end,
+            end
         }
         expect(WindowsStudio.findPath({}, files)).to.equal(nil)
         expect(WindowsStudio.findPath({ LOCALAPPDATA = "", ProgramFiles = "C:/Other" }, files)).to.equal(nil)
@@ -90,7 +90,7 @@ return function()
             end,
             ReadDir = function()
                 return { "version-z", "version-a" }
-            end,
+            end
         }
         const environment = { ProgramFiles = "C:/Programs", ProgramW6432 = "c:\\programs" }
         const expected = "C:/Programs/Roblox/Versions/version-a/RobloxStudioBeta.exe"
@@ -106,7 +106,7 @@ return function()
             { 'a"b', '"a\\"b"' },
             { "C:\\folder\\", '"C:\\folder\\\\"' },
             { 'a\\"b', '"a\\\\\\"b"' },
-            { "%PATH% & $(command)", '"%PATH% & $(command)"' },
+            { "%PATH% & $(command)", '"%PATH% & $(command)"' }
         }
     do
         it(`quotes the native argument "{case[1]}"`, function()

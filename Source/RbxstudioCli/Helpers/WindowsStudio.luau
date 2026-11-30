@@ -15,7 +15,7 @@ export type FileSystem = {
     IsDir: (string) -> boolean,
     IsFile: (string) -> boolean,
     ModifiedAt: (string) -> number,
-    ReadDir: (string) -> { string },
+    ReadDir: (string) -> { string }
 }
 
 const ENVIRONMENT_KEYS = { "LOCALAPPDATA", "ProgramFiles", "ProgramFiles(x86)", "ProgramW6432" }
@@ -23,7 +23,7 @@ const FILE_SYSTEM_CHECK = t.interface({
     IsDir = t.callback,
     IsFile = t.callback,
     ModifiedAt = t.callback,
-    ReadDir = t.callback,
+    ReadDir = t.callback
 })
 const WindowsStudio = {}
 
@@ -109,7 +109,7 @@ function WindowsStudio.launchCommand(
         "} finally {",
         "    if ($acquired) { $mutex.ReleaseMutex() }",
         "    $mutex.Dispose()",
-        "}",
+        "}"
     }, "\n")
 end
 

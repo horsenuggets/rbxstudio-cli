@@ -10,6 +10,7 @@ start simultaneously.
 --]]
 
 const Chalk = require("@packages/Chalk")
+const Commandline = require("@packages/Commandline")
 const WindowsStudio = require("./WindowsStudio")
 const fs = require("@lune/fs")
 const process = require("@lune/process")
@@ -17,7 +18,7 @@ const t = require("@packages/t")
 
 const STUDIO_PATHS = {
     macos = "/Applications/RobloxStudio.app",
-    linux = "/usr/bin/roblox-studio",
+    linux = "/usr/bin/roblox-studio"
 }
 
 const LAUNCH_COOLDOWN = 5
@@ -28,15 +29,19 @@ const LOCKFILE_PATH = `{LOCKFILE_DIR}/last-launch`
 
 const StudioHelpers = {}
 
+const function notFound(path: string, directory: boolean)
+    const terminal = Commandline.Terminal.default()
+    terminal:Print(terminal:Error(`Roblox Studio not found in {terminal:Path(path, { Directory = directory })}.`))
+    process.exit(1)
+end
+
 -- Finds the Studio binary path for the current platform
 function StudioHelpers.getStudioPath(): string
     if process.os == "macos" then
         const appPath = STUDIO_PATHS.macos
         const binaryPath = `{appPath}/Contents/MacOS/RobloxStudio`
         if not fs.isFile(binaryPath) then
-            print(Chalk.red("Roblox Studio not found at the expected path."))
-            print(Chalk.dim(binaryPath))
-            process.exit(1)
+            notFound(binaryPath, false)
         end
         return binaryPath
     elseif process.os == "windows" then
@@ -46,20 +51,19 @@ function StudioHelpers.getStudioPath(): string
             ModifiedAt = function(path)
                 return fs.metadata(path).modifiedAt.unixTimestampMillis
             end,
-            ReadDir = fs.readDir,
+            ReadDir = fs.readDir
         })
         if studioPath then
             return studioPath
         end
-        print(Chalk.red("Roblox Studio was not found in the per-user or Program Files installations."))
+        const terminal = Commandline.Terminal.default()
+        terminal:Print(terminal:Error("Roblox Studio was not found in the per-user or Program Files installations."))
         process.exit(1)
         return "" -- unreachable, satisfies type checker
     else
         const binaryPath = STUDIO_PATHS.linux
         if not fs.isFile(binaryPath) then
-            print(Chalk.red("Roblox Studio not found at the expected path."))
-            print(Chalk.dim(binaryPath))
-            process.exit(1)
+            notFound(binaryPath, false)
         end
         return binaryPath
     end
@@ -97,7 +101,7 @@ const function waitForCooldown()
         "  fi",
         "fi",
         'date +%s > "' .. LOCKFILE_PATH .. '"',
-        'rmdir "' .. lockDir .. '"',
+        'rmdir "' .. lockDir .. '"'
     }
     const script = table.concat(lines, "\n")
 
@@ -105,10 +109,8 @@ const function waitForCooldown()
     if result.ok and result.stdout:find("WAIT:") then
         const remaining = result.stdout:match("WAIT:(%d+)")
         if remaining then
-            print(
-                Chalk.dim(
-                    `Waited {remaining} {if remaining == "1" then "second" else "seconds"} for previous Studio launch.`
-                )
+            Commandline.Terminal.default():Print(
+                `Waited {remaining} {if remaining == "1" then "second" else "seconds"} for the previous Studio launch.`
             )
         end
     end
@@ -137,7 +139,7 @@ function StudioHelpers.launch(args: { string }?, skipAuth: boolean?)
         end
         process.exec("sh", {
             "-c",
-            `{table.concat(quoted, " ")} &>/dev/null &`,
+            `{table.concat(quoted, " ")} &>/dev/null &`
         }, { stdio = "none" })
     elseif process.os == "windows" then
         const studioPath = StudioHelpers.getStudioPath()
@@ -149,10 +151,8 @@ function StudioHelpers.launch(args: { string }?, skipAuth: boolean?)
         end
         const remaining = string.match(result.stdout, "WAIT (%d+)")
         if remaining then
-            print(
-                Chalk.dim(
-                    `Waited {remaining} {if remaining == "1" then "second" else "seconds"} for the previous Studio launch.`
-                )
+            Commandline.Terminal.default():Print(
+                `Waited {remaining} {if remaining == "1" then "second" else "seconds"} for the previous Studio launch.`
             )
         end
     else
@@ -163,7 +163,8 @@ function StudioHelpers.launch(args: { string }?, skipAuth: boolean?)
     end
 
     if not skipAuth then
-        print(Chalk.greenBright("Roblox Studio launched."))
+        const terminal = Commandline.Terminal.default()
+        terminal:Print(terminal:Success("Roblox Studio launched."))
 
         -- Poll Studio logs to verify authentication
         if process.os == "macos" then
