@@ -11,7 +11,7 @@ from GitHub releases.
 const Chalk = require("@packages/Chalk")
 const CliRelease = require("@rbxstudiocli/Helpers/CliRelease")
 const Commandline = require("@packages/Commandline")
-const PowerShell = require("../../Rbxstudio/PowerShell")
+const PowerShell = require("@rbxstudio/PowerShell")
 const RojoHelpers = require("@rbxstudiocli/Helpers/RojoHelpers")
 const __ROJO_VERSION__ = require("@rbxstudiocli/RbxstudioCommand/__ROJO_VERSION__")
 const __VERSION__ = require("@rbxstudiocli/RbxstudioCommand/__VERSION__")
