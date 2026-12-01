@@ -1,6 +1,9 @@
 {
     "name": "rbxstudio-cli",
     "tree": {
-        "$path": "Source/RbxstudioCli"
+        "$path": "init.luau",
+        "Source": {
+            "$path": "Source"
+        }
     }
 }

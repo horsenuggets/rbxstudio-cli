@@ -1,8 +1,8 @@
 [package]
 name = "horsenuggets/rbxstudio-cli"
 description = "A feature-rich CLI for launching Roblox Studio with various configurations."
-version = "1.0.5"
-private = true
+version = "1.1.0"
+private = false
 license = "MIT"
 realm = "shared"
 registry = "https://github.com/UpliftGames/wally-index"

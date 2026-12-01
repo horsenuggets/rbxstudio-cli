@@ -8,7 +8,7 @@ installation. Covers both installation scopes, deterministic selection, and quot
 --]]
 
 const Testable = require("@devpackages/Testable")
-const WindowsStudio = require("@rbxstudiocli/Helpers/WindowsStudio")
+const WindowsStudio = require("../Source/Rbxstudio/WindowsStudio")
 const fs = require("@lune/fs")
 const process = require("@lune/process")
 const expect, it = Testable.expect, Testable.it
