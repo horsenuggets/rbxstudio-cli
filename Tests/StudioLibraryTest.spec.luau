@@ -13,6 +13,7 @@ const PowerShell = require("../Source/Rbxstudio/PowerShell")
 const Rbxstudio = require("../")
 const Testable = require("@devpackages/Testable")
 const process = require("@lune/process")
+const serde = require("@lune/serde")
 const expect, it = Testable.expect, Testable.it
 
 return function()
@@ -21,6 +22,18 @@ return function()
             expect(type(Rbxstudio[name])).to.equal("function")
         end
         expect(Rbxstudio).to.equal(require("../Source/Rbxstudio"))
+    end)
+
+    it("maps the library and its helpers into a Rojo sourcemap", function()
+        const result = process.exec("rojo", { "sourcemap", "default.project.json" })
+        assert(result.ok, result.stderr)
+        const sourcemap = serde.decode("json", result.stdout)
+        expect(sourcemap.className).to.equal("ModuleScript")
+        local hasLauncher = false
+        for _, child in sourcemap.children do
+            hasLauncher = hasLauncher or child.name == "Launcher"
+        end
+        expect(hasLauncher).to.equal(true)
     end)
 
     it("imports without a home directory or CLI dispatch in a fresh process", function()
