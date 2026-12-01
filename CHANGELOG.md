@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+- Fixed the Wally package's Rojo mapping to target the library directory.
+- Verified installed packages with Rojo sourcemaps before tagging releases.
+
 ## 1.1.0
 - Added an importable Wally library for opening local files and published places.
 - Kept CLI execution and process exits outside the library's import graph.

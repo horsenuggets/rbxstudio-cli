@@ -59,6 +59,12 @@ function VerifyPublishedPackage.exec()
         })
         assert(imported.ok, `The published library could not be imported.\n{imported.stderr}`)
         assert(imported.stdout == "", "Importing the published library must not execute CLI commands.")
+        fs.writeFile(
+            `{directory}/default.project.json`,
+            serde.encode("json", { name = "RbxstudioConsumer", tree = { ["$path"] = "Packages" } })
+        )
+        const mapped = process.exec("rojo", { "sourcemap", "default.project.json" }, { cwd = directory })
+        assert(mapped.ok, `The published library could not be mapped by Rojo.\n{mapped.stderr}`)
     end)
     fs.removeDir(directory)
     assert(completed, problem)
