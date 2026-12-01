@@ -87,7 +87,16 @@ function Platform.filePath(os: string, path: string, cwd: string): string
     if os == "windows" then
         if not string.match(path, "^%a:[/\\]") and not string.match(path, "^[/\\][/\\]") then
             assert(not string.match(path, "^%a:"), "Use an absolute path instead of a drive-relative path.")
-            absolute = `{directory}/{path}`
+            if string.match(path, "^[/\\]") then
+                const normalized = string.gsub(directory, "\\", "/")
+                const root = string.match(normalized, "^%a:")
+                    or string.match(normalized, "^//%?/[Uu][Nn][Cc]/[^/]+/[^/]+")
+                    or string.match(normalized, "^//%?/%a:")
+                    or string.match(normalized, "^//[^/]+/[^/]+")
+                absolute = `{assert(root, "The working directory must name a Windows drive or share.")}{path}`
+            else
+                absolute = `{directory}/{path}`
+            end
         end
         return (string.gsub(absolute, "/", "\\"))
     end
@@ -156,7 +165,7 @@ function Platform.serializedCommand(os: string, command: Command, directory: str
     end
     const arguments = if os == "macos"
         then { "-k", "-t", "120", `{directory}/launch.lock` }
-        else { "-w", "120", `{directory}/launch.lock` }
+        else { "--close", "-w", "120", `{directory}/launch.lock` }
     table.insert(arguments, "sh")
     table.insert(arguments, "-c")
     table.insert(arguments, UNIX_LAUNCH)

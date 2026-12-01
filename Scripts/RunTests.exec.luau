@@ -19,6 +19,7 @@ const TESTS = {
     { Name = "CookieHelpersTest", Func = require("../Tests/CookieHelpersTest.spec") },
     { Name = "ExampleTest", Func = require("../Tests/ExampleTest.spec") },
     { Name = "FileLauncherTest", Func = require("../Tests/FileLauncherTest.spec") },
+    { Name = "LinuxLaunchLockTest", Func = require("../Tests/LinuxLaunchLockTest.spec") },
     { Name = "LogHelpersTest", Func = require("../Tests/LogHelpersTest.spec") },
     { Name = "OpenCommandTest", Func = require("../Tests/OpenCommandTest.spec") },
     { Name = "PlatformHelpersTest", Func = require("../Tests/PlatformHelpersTest.spec") },

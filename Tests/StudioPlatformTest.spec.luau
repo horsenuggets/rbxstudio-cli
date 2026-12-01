@@ -36,6 +36,21 @@ return function()
         end).to.throw()
     end)
 
+    it("resolves single-separator Windows paths from the drive or share root", function()
+        expect(Platform.filePath("windows", "\\Places\\Place.rbxl", "C:\\Workspace\\Game")).to.equal(
+            "C:\\Places\\Place.rbxl"
+        )
+        expect(Platform.filePath("windows", "/Places/Place.rbxl", "D:/Workspace/Game/")).to.equal(
+            "D:\\Places\\Place.rbxl"
+        )
+        expect(Platform.filePath("windows", "\\Places\\Place.rbxl", "\\\\server\\share\\Game")).to.equal(
+            "\\\\server\\share\\Places\\Place.rbxl"
+        )
+        expect(Platform.filePath("windows", "\\Places\\Place.rbxl", "\\\\?\\C:\\Game")).to.equal(
+            "\\\\?\\C:\\Places\\Place.rbxl"
+        )
+    end)
+
     it("passes Windows opener targets literally and requests a new macOS instance", function()
         const target = "C:\\Games\\O'Brien & [1]\\Place.rbxl"
         expect(Platform.openCommand("windows", target)).to.deepEqual({
@@ -160,7 +175,7 @@ return function()
             const directory = "/tmp/launch O'Brien & [1]"
             const serialized = Platform.serializedCommand(os, command, directory)
             expect(serialized.Program).to.equal(if os == "macos" then "lockf" else "flock")
-            expect(serialized.Arguments[1]).to.equal(if os == "macos" then "-k" else "-w")
+            expect(serialized.Arguments[1]).to.equal(if os == "macos" then "-k" else "--close")
             const shellIndex = assert(table.find(serialized.Arguments, "sh"))
             expect(serialized.Arguments[shellIndex - 1]).to.equal(`{directory}/launch.lock`)
             expect(serialized.Arguments[shellIndex + 1]).to.equal("-c")
