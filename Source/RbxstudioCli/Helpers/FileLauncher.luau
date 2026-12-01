@@ -7,11 +7,9 @@ project. Used by both FileCommand and OpenCommand.
 
 --]]
 
-const Colors = require("@rbxstudiocli/Helpers/Colors")
 const Commandline = require("@packages/Commandline")
+const Rbxstudio = require("../../Rbxstudio")
 const StudioHelpers = require("@rbxstudiocli/Helpers/StudioHelpers")
-const fs = require("@lune/fs")
-const process = require("@lune/process")
 const t = require("@packages/t")
 
 export type Options = {
@@ -38,36 +36,11 @@ function FileLauncher.launch(options: Options)
 
     const filePath = options.Path
 
-    if not fs.isFile(filePath) then
-        print(Colors.error(`File not found {Colors.bold(filePath)}.`))
-        process.exit(1)
-    end
-
-    const isProject = filePath:match("%.project%.json$")
-    const isPlace = filePath:match("%.rbxlx?$")
-
-    if not isProject and not isPlace then
-        print(Colors.error("File must be a .rbxl, .rbxlx, or .project.json file."))
-        process.exit(1)
-    end
-
     const terminal = Commandline.Terminal.default()
     terminal:Print(FileLauncher.openingMessage(terminal, filePath))
 
-    const studioArgs = { "-task", "EditFile" }
-
-    if isProject then
-        table.insert(studioArgs, "-localProjectFile")
-    else
-        table.insert(studioArgs, "-localPlaceFile")
-    end
-    table.insert(studioArgs, filePath)
-
-    if options.NoPlugins then
-        table.insert(studioArgs, "-disableLoadUserPlugins")
-    end
-
-    StudioHelpers.launch(studioArgs)
+    Rbxstudio.openFile(filePath, { NoPlugins = options.NoPlugins })
+    StudioHelpers.reportLaunch()
 end
 
 return FileLauncher

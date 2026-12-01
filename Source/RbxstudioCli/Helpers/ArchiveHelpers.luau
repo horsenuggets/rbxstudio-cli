@@ -7,7 +7,7 @@ be published as zips the way Rokit expects.
 
 --]]
 
-const PowerShell = require("./PowerShell")
+const PowerShell = require("../../Rbxstudio/PowerShell")
 const process = require("@lune/process")
 
 const IS_WINDOWS = process.os == "windows"
