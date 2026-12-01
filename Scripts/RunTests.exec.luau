@@ -18,12 +18,17 @@ const TESTS = {
     { Name = "CliReleaseTest", Func = require("../Tests/CliReleaseTest.spec") },
     { Name = "CookieHelpersTest", Func = require("../Tests/CookieHelpersTest.spec") },
     { Name = "ExampleTest", Func = require("../Tests/ExampleTest.spec") },
+    { Name = "FileLauncherTest", Func = require("../Tests/FileLauncherTest.spec") },
+    { Name = "LinuxLaunchLockTest", Func = require("../Tests/LinuxLaunchLockTest.spec") },
     { Name = "LogHelpersTest", Func = require("../Tests/LogHelpersTest.spec") },
     { Name = "OpenCommandTest", Func = require("../Tests/OpenCommandTest.spec") },
     { Name = "PlatformHelpersTest", Func = require("../Tests/PlatformHelpersTest.spec") },
     { Name = "PowerShellTest", Func = require("../Tests/PowerShellTest.spec") },
     { Name = "ProjectHelpersTest", Func = require("../Tests/ProjectHelpersTest.spec") },
     { Name = "RojoHelpersTest", Func = require("../Tests/RojoHelpersTest.spec") },
+    { Name = "StudioLauncherTest", Func = require("../Tests/StudioLauncherTest.spec") },
+    { Name = "StudioLibraryTest", Func = require("../Tests/StudioLibraryTest.spec") },
+    { Name = "StudioPlatformTest", Func = require("../Tests/StudioPlatformTest.spec") },
     { Name = "TimeHelpersTest", Func = require("../Tests/TimeHelpersTest.spec") },
     { Name = "WindowsStudioTest", Func = require("../Tests/WindowsStudioTest.spec") }
 }

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0
+- Added an importable Wally library for opening local files and published places.
+- Kept CLI execution and process exits outside the library's import graph.
+- Opened local places through the operating system and verified new Studio processes.
+- Serialized launches with native locks and preserved cooldowns across invocations.
+- Preserved CLI options for revisions, scripts, line numbers, projects, and plugins.
+- Published and verified the Wally package before creating each CLI release.
+
 ## 1.0.5
 - Fixed Windows Studio launching without requiring a Unix shell on PATH.
 - Found per-user and Program Files installations and selected the newest executable.

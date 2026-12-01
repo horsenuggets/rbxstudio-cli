@@ -153,6 +153,11 @@ jobs:
       - name: Check changelog format
         run: ./Submodules/luau-cicd/Scripts/CheckChangelogFormat.exec.luau
 
+      - name: Check Wally publishing credentials
+        env:
+          WALLY_AUTH: ${{ secrets.WALLY_AUTH }}
+        run: ./Submodules/luau-cicd/Scripts/CheckWallyAuth.exec.luau
+
       - name: Verify PR title matches VERSION
         env:
           ACTUAL_TITLE: ${{ github.event.pull_request.title }}

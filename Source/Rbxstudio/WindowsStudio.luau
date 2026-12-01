@@ -104,6 +104,8 @@ function WindowsStudio.launchCommand(
         "            Start-Sleep -Seconds $remaining",
         "        }",
         "    }",
+        "    $before = @(Get-Process -Name RobloxStudioBeta -ErrorAction SilentlyContinue | ForEach-Object { $_.Id })",
+        "    Write-Output ('RBXSTUDIO_BEFORE ' + ($before -join ','))",
         `    Start-Process -FilePath {PowerShell.quote(studioPath)}{argumentOption} -ErrorAction Stop`,
         "    [IO.File]::WriteAllText($timestamp, [DateTimeOffset]::UtcNow.ToUnixTimeSeconds().ToString())",
         "} finally {",

@@ -3,6 +3,7 @@
         "devpackages": "./DevPackages/",
         "lune": "~/.lune/.typedefs/0.11.1-horse.17.8/",
         "packages": "./Packages/",
+        "rbxstudio": "./Source/Rbxstudio/",
         "rbxstudiocli": "./Source/RbxstudioCli/",
         "submodules": "./Submodules/",
         "tests": "./Tests/"

@@ -100,6 +100,17 @@ jobs:
 
           echo "$CHANGELOG" > /tmp/changelog.txt
 
+      - name: Setup Rokit
+        uses: CompeyDev/setup-rokit@v0.1.2
+
+      - name: Publish Wally package
+        env:
+          WALLY_AUTH: ${{ secrets.WALLY_AUTH }}
+        run: ./Submodules/luau-cicd/Scripts/PublishToWally.exec.luau
+
+      - name: Verify published package can be installed
+        run: ./Scripts/VerifyPublishedPackage.exec.luau
+
       - name: Create git tag
         run: |
           git config user.name "github-actions[bot]"
