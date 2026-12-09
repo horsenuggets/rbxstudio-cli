@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0
+- Returned the launched Studio process ID from the library's open and launch functions.
+- Added "isRunning" so callers can tell when a launched Studio process exits.
+
 ## 1.1.1
 - Fixed the Wally package's Rojo mapping to target the library directory.
 - Verified installed packages with Rojo sourcemaps before tagging releases.
