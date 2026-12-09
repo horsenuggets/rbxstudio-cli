@@ -46,10 +46,10 @@ const function successfulStart()
 end
 
 return function()
-    it("captures existing processes before starting and waits for a later new PID", function()
+    it("captures existing processes before starting and returns a later new PID", function()
         const io, state =
             dependencies({ { ["10"] = true }, { ["10"] = true }, { ["10"] = true, ["20"] = true } }, successfulStart)
-        Launcher.run(io)
+        expect(Launcher.run(io)).to.equal("20")
         expect(state.Events).to.deepEqual({ "processes", "start", "processes", "processes" })
         expect(state.Waits).to.equal(1)
         expect(state.Time > 0).to.equal(true)
@@ -135,7 +135,7 @@ return function()
         io.Processes = function()
             error("Headless startup must not enumerate processes.")
         end
-        Launcher.run(io, true)
+        expect(Launcher.run(io, true)).to.equal(nil)
         expect(state.Events).to.deepEqual({ "start" })
         expect(state.Waits).to.equal(0)
     end)

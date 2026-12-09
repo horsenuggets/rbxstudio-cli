@@ -20,21 +20,22 @@ export type Dependencies = {
 
 const Launcher = {}
 
-function Launcher.run(io: Dependencies, skipVerification: boolean?)
+-- Returns the new Studio process ID, or nil when verification is skipped.
+function Launcher.run(io: Dependencies, skipVerification: boolean?): string?
     assert(t.interface({ Clock = t.callback, Processes = t.callback, Start = t.callback, Wait = t.callback })(io))
     assert(t.optional(t.boolean)(skipVerification))
     const existing = if skipVerification then {} else io.Processes()
     const opened = io.Start()
     if skipVerification then
         assert(opened.Ok, `Could not launch Roblox Studio.\n{opened.Error}`)
-        return
+        return nil
     end
     const baseline = opened.Existing or existing
     const deadline = io.Clock() + START_TIMEOUT_SECONDS
     repeat
         for id in io.Processes() do
             if not baseline[id] then
-                return
+                return id
             end
         end
         io.Wait(POLL_SECONDS)
