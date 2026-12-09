@@ -18,7 +18,7 @@ const expect, it = Testable.expect, Testable.it
 
 return function()
     it("exports callable library operations from the package root", function()
-        for _, name in { "launch", "openFile", "openFileCommand", "openPlace" } do
+        for _, name in { "isRunning", "launch", "openFile", "openFileCommand", "openPlace" } do
             expect(type(Rbxstudio[name])).to.equal("function")
         end
         expect(Rbxstudio).to.equal(require("../Source/Rbxstudio"))
