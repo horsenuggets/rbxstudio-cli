@@ -4,7 +4,8 @@ Rbxstudio
 
 Opens local and published places through an importable, side-effect-free API. Launches
 share a persisted cooldown and native lock, fail if no new Studio process appears, and
-return that process ID so callers can tell when it exits. Only explicit operations read the environment, access the network, or start processes.
+return that process ID so callers can tell when it exits. Only explicit operations read
+the environment, access the network, or start processes.
 
 --]]
 
