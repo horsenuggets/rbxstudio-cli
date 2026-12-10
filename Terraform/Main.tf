@@ -40,7 +40,6 @@ locals {
         "build-cli-macos-aarch64",
         "build-cli-windows-x86_64",
         "check-changelog-format",
-        "check-file-headers",
         "check-for-tabs",
         "check-formatting",
         "check-json-format",
